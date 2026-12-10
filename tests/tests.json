@@ -1,0 +1,71 @@
+[
+  {
+    "name": "Browse and filter Philippine campaigns",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "public campaign marketplace",
+      "campaign search",
+      "category filtering",
+      "PHP reward display"
+    ],
+    "description": "Verifies visitors can browse the campaign marketplace and narrow listings by topic.",
+    "steps": [
+      "Open the Discover page",
+      "Search for 'gaming'",
+      "Choose the Gaming category"
+    ],
+    "expected": "The gaming campaign is visible, unrelated campaigns are filtered out, and campaign rewards are displayed in Philippine pesos."
+  },
+  {
+    "name": "Apply to a campaign and retain dashboard activity",
+    "viewport": "desktop",
+    "covers": [
+      "authentication",
+      "campaign application creation",
+      "duplicate application guard",
+      "user-scoped dashboard persistence"
+    ],
+    "description": "Verifies a signed-in clipper can apply once and see the application in their private dashboard.",
+    "steps": [
+      "Sign in with a test account",
+      "Open a campaign brief and apply",
+      "Open My dashboard and refresh the page"
+    ],
+    "expected": "The application appears with pending status in the signed-in user's dashboard and a second application to the same campaign is rejected."
+  },
+  {
+    "name": "Submit a public clip link",
+    "viewport": "desktop",
+    "covers": [
+      "clip submission",
+      "public URL validation",
+      "submission status tracking"
+    ],
+    "description": "Verifies a signed-in clipper can submit a valid public video URL and see its review status.",
+    "steps": [
+      "Sign in with a test account",
+      "Open a campaign and choose Submit a clip",
+      "Enter a valid https video URL and submit",
+      "Open My dashboard"
+    ],
+    "expected": "The clip appears in the user's submissions with pending review status."
+  },
+  {
+    "name": "Send a brand campaign request on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "brand campaign request",
+      "brand request validation",
+      "mobile responsive navigation and forms"
+    ],
+    "description": "Verifies a brand can send a complete campaign request from a mobile viewport and incomplete details are blocked.",
+    "steps": [
+      "Open the mobile navigation and choose For brands",
+      "Try to submit the empty form",
+      "Enter a brand name, valid email, and campaign brief",
+      "Submit the request"
+    ],
+    "expected": "Incomplete details are rejected with a helpful message, and a completed campaign request is accepted with a confirmation."
+  }
+]
